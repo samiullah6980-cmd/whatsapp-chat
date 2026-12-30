@@ -613,7 +613,7 @@
     <input type="text" id="batteryPct" value="" placeholder="Battery % (e.g. 86)" oninput="updateHeader()">
   </div>
   <div class="field-group">
-    <input type="text" id="contactName" value="" placeholder="Name" oninput="updateHeader()">
+    <input type="text" id="contactName" value="" placeholder="Name" oninput="updateHeader(); renderChat()">
     <input type="text" id="contactStatus" value="" placeholder="Status (optional)" oninput="updateHeader()">
   </div>
   <div class="field-group">
@@ -980,7 +980,8 @@
     let quoteSender = (replyMatch[1] || '').trim() || (isSent ? contactName : 'You');
     const normalized = quoteSender.toLowerCase();
     if (['sami', 'samiullah', 'you', 'me'].includes(normalized)) quoteSender = 'You';
-    else if (contactName && normalized === contactName.toLowerCase()) quoteSender = contactName;
+    else if (contactName) quoteSender = contactName; // one-to-one chat: use the name exactly as typed at the top
+    else if (quoteSender === quoteSender.toUpperCase()) quoteSender = quoteSender.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase());
 
     return {
       quoteSender,
